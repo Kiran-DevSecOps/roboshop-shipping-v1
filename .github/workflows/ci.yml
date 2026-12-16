@@ -1,4 +1,4 @@
-name: Cart CI
+name: Shipping CI
 
 on:
   push:
