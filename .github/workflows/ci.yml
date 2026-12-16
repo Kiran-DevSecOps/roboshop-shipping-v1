@@ -10,8 +10,8 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
-      - name: mvn clean package
-
+      - name: Maven Build
+        run: mvn clean package
 
   test:
     needs: build
@@ -31,7 +31,7 @@ jobs:
         run: aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 798701233543.dkr.ecr.us-east-1.amazonaws.com
 
       - name: Docker Build
-        run: docker build -t 798701233543.dkr.ecr.us-east-1.amazonaws.com/cart .
+        run: docker build -t 798701233543.dkr.ecr.us-east-1.amazonaws.com/shipping .
 
       - name: Docker Push
-        run: docker push 798701233543.dkr.ecr.us-east-1.amazonaws.com/cart
+        run: docker push 798701233543.dkr.ecr.us-east-1.amazonaws.com/shipping
