@@ -102,3 +102,5 @@ jobs:
         run: echo aws eks update-kubeconfig --name prod
       - name: Helm deploy app
         run: echo helm upgrade -i shipping . -f prod-project-values/shipping.yaml
+
+#
